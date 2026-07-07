@@ -1,0 +1,20 @@
+<h1>Kalenderansicht</h1>
+
+<div class="calendar-grid">
+
+  <!-- LINKER BEREICH: ECHTER MONATSKALENDER -->
+  <div class="calendar-left">
+    <mat-calendar
+      [selected]="selectedDate"
+      (selectedChange)="onDateChange($event)">
+    </mat-calendar>
+  </div>
+
+  <!-- RECHTER BEREICH: BUCHUNGEN DES AUSGEWÄHLTEN TAGES -->
+  <div class="calendar-right">
+    <app-day-booking-list
+      [date]="selectedDate">
+    </app-day-booking-list>
+  </div>
+
+</div>

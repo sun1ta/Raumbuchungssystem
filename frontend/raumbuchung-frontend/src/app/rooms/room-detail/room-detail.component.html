@@ -1,0 +1,159 @@
+<mat-card class="room-detail-card">
+
+  <mat-card-content class="top">
+
+    <h1>Besprechungsraum {{ room.name }}</h1>
+
+    <div class="room-meta">
+      <div>
+        <span>Standort</span>
+        <strong>{{ room.floor }}, {{ room.building.name }}</strong>
+      </div>
+
+      <div>
+        <span>Kapazität</span>
+        <strong>{{ room.capacity }} Personen</strong>
+      </div>
+    </div>
+
+    <div class="equipment">
+      <span class="chip" *ngFor="let eq of room.equipment">
+        {{ eq.name }}
+      </span>
+
+      <span *ngIf="room.equipment.length === 0" class="no-equipment">
+        Keine Ausstattung hinterlegt
+      </span>
+    </div>
+
+  </mat-card-content>
+
+  <div class="detail-grid">
+
+    <mat-card class="left">
+
+      <mat-card-title>Neue Buchung erstellen</mat-card-title>
+
+      <form #bookingForm="ngForm" (ngSubmit)="submitBooking(bookingForm)">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Titel</mat-label>
+          <input matInput [(ngModel)]="title" name="title" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Datum</mat-label>
+
+          <input matInput [matDatepicker]="picker" [(ngModel)]="date" name="date" required>
+
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+
+        <div class="form-row">
+
+          <!-- VON -->
+          <mat-form-field appearance="outline">
+            <mat-label>Von</mat-label>
+            <input matInput type="time" [(ngModel)]="startTime" name="startTime" required step="900">
+            <!-- 15 Minuten -->
+          </mat-form-field>
+
+          <!-- BIS -->
+          <mat-form-field appearance="outline">
+            <mat-label>Bis</mat-label>
+            <input matInput type="time" [(ngModel)]="endTime" name="endTime" required step="900">
+          </mat-form-field>
+
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Teilnehmer</mat-label>
+
+          <input matInput type="number" name="participants" [(ngModel)]="participants" [min]="1" [max]="room.capacity"
+            required>
+
+          <mat-error *ngIf="participants > room.capacity">
+            Die Anzahl der Teilnehmer überschreitet die Raumkapazität.
+          </mat-error>
+        </mat-form-field>
+
+        <div *ngIf="errorMessage" class="error">
+          {{ errorMessage }}
+        </div>
+
+        <button mat-raised-button color="primary" type="submit">
+          Buchen
+        </button>
+
+      </form>
+
+    </mat-card>
+
+    <mat-card class="right">
+
+      <mat-card-title>Buchungen für diesen Raum</mat-card-title>
+
+      <h4>Anstehend</h4>
+      <p *ngIf="upcomingBookings.length === 0">
+        Keine anstehenden Buchungen
+      </p>
+
+
+      <div *ngFor="let booking of upcomingBookings" class="booking">
+
+        <div class="booking-row">
+          <mat-icon>calendar_today</mat-icon>
+          <span>{{ formatDate(booking.date) }}</span>
+        </div>
+
+        <div class="booking-row">
+          <mat-icon>schedule</mat-icon>
+          <span>
+            {{ formatTime(booking.startTime) }} –
+            {{ formatTime(booking.endTime) }}
+          </span>
+        </div>
+
+        <div class="booking-row">
+          <mat-icon>groups</mat-icon>
+          <span>{{ booking.participants }} Teilnehmer</span>
+        </div>
+
+      </div>
+
+
+      <h4>Vergangen</h4>
+      <p *ngIf="pastBookings.length === 0">
+        Keine vergangenen Buchungen
+      </p>
+
+      <div *ngFor="let booking of pastBookings" class="booking past">
+        <!-- {{ booking.date }}<br>
+        {{ booking.startTime }} – {{ booking.endTime }}<br>
+        {{ booking.participants }} Teilnehmer -->
+        <div class="booking-row">
+          <mat-icon>calendar_today</mat-icon>
+          <span>{{ formatDate(booking.date) }}</span>
+        </div>
+
+        <div class="booking-row">
+          <mat-icon>schedule</mat-icon>
+          <span>
+            {{ formatTime(booking.startTime) }} –
+            {{ formatTime(booking.endTime) }}
+          </span>
+        </div>
+
+        <div class="booking-row">
+          <mat-icon>groups</mat-icon>
+          <span>{{ booking.participants }} Teilnehmer</span>
+        </div>
+      </div>
+
+    </mat-card>
+
+  </div>
+
+</mat-card>

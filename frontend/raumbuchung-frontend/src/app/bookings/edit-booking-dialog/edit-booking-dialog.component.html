@@ -1,0 +1,52 @@
+<mat-card class="left">
+
+  <mat-card-title>Buchung bearbeiten</mat-card-title>
+
+  <form>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Titel</mat-label>
+      <input matInput [(ngModel)]="title" name="title" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Datum</mat-label>
+
+      <input matInput [matDatepicker]="picker" [(ngModel)]="date" name="date" required>
+
+      <mat-datepicker-toggle matSuffix [for]="picker">
+      </mat-datepicker-toggle>
+
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Von</mat-label>
+        <input matInput type="time" [(ngModel)]="startTime" name="startTime">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Bis</mat-label>
+        <input matInput type="time" [(ngModel)]="endTime" name="endTime">
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Teilnehmer</mat-label>
+      <input matInput type="number" min="1" [(ngModel)]="participants" name="participants">
+    </mat-form-field>
+
+    <div *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </div>
+
+    <div class="dialog-actions">
+      <button mat-stroked-button (click)="cancel()">Abbrechen</button>
+      <button mat-raised-button color="primary" (click)="save()">Speichern</button>
+    </div>
+
+  </form>
+
+</mat-card>

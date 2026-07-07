@@ -1,0 +1,34 @@
+<h3 *ngIf="date">
+  {{ date.toLocaleDateString('de-DE', {
+    weekday:'long',
+    day:'2-digit',
+    month:'long',
+    year:'numeric'
+  }) }}
+</h3>
+
+<p *ngIf="bookings.length === 0">
+  Keine Buchungen an diesem Tag
+</p>
+
+<div class="booking-card" *ngFor="let booking of bookings">
+
+  <div class="booking-row">
+    <mat-icon>calendar_today</mat-icon>
+    <span>{{ formatDate(booking.date) }}</span>
+  </div>
+
+  <div class="booking-row">
+    <mat-icon>schedule</mat-icon>
+    <span>
+      {{ formatTime(booking.startTime) }} –
+      {{ formatTime(booking.endTime) }}
+    </span>
+  </div>
+
+  <div class="booking-row">
+    <mat-icon>groups</mat-icon>
+    <span>{{ booking.participants }} Teilnehmer</span>
+  </div>
+
+</div>

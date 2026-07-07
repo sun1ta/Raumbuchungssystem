@@ -1,0 +1,94 @@
+<h1>Meine Buchungen</h1>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="number">{{ upcoming.length }}</div>
+    <div class="label">Anstehende Buchungen</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="number">{{ past.length }}</div>
+    <div class="label">Vergangene Buchungen</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="number">{{ upcoming.length + past.length }}</div>
+    <div class="label">Buchungen gesamt</div>
+  </div>
+</div>
+
+<!-- Anstehend -->
+<section class="section">
+  <h2>Anstehende Buchungen</h2>
+
+  <p *ngIf="upcoming.length === 0">
+    Keine anstehenden Buchungen
+  </p>
+
+  <div class="booking-card" *ngFor="let booking of upcoming">
+
+    <div class="booking-row">
+      <mat-icon>calendar_today</mat-icon>
+      <span>{{ formatDate(booking.date) }}</span>
+    </div>
+
+    <div class="booking-row">
+      <mat-icon>schedule</mat-icon>
+      <span>
+        {{ formatTime(booking.startTime) }} –
+        {{ formatTime(booking.endTime) }}
+      </span>
+    </div>
+
+    <div class="booking-row">
+      <mat-icon>groups</mat-icon>
+      <span>{{ booking.participants }} Teilnehmer</span>
+    </div>
+
+    <div class="actions">
+
+      <button mat-icon-button (click)="editBooking(booking)">
+        <mat-icon>edit</mat-icon>
+      </button>
+
+      <button mat-icon-button color="warn" (click)="deleteBooking(booking.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- Vergangen -->
+<section class="section">
+  <h2>Vergangene Buchungen</h2>
+
+  <p *ngIf="past.length === 0">
+    Keine vergangenen Buchungen
+  </p>
+
+  <div class="booking-card past" *ngFor="let booking of past">
+    <div class="booking-row">
+      <mat-icon>calendar_today</mat-icon>
+      <span>{{ formatDate(booking.date) }}</span>
+    </div>
+
+    <div class="booking-row">
+      <mat-icon>schedule</mat-icon>
+      <span>
+        {{ formatTime(booking.startTime) }} –
+        {{ formatTime(booking.endTime) }}
+      </span>
+    </div>
+
+    <div class="booking-row">
+      <mat-icon>groups</mat-icon>
+      <span>{{ booking.participants }} Teilnehmer</span>
+    </div>
+    <div class="actions">
+      <button mat-icon-button color="warn" (click)="deleteBooking(booking.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </div>
+</section>

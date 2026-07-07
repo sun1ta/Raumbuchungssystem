@@ -1,0 +1,68 @@
+/* =========================================
+   MODAL = IDENTISCH ZUR ROOMDETAILS-FORM
+   ========================================= */
+
+/* Material-Dialog komplett "neutralisieren" */
+::ng-deep .booking-edit-dialog .mat-dialog-container {
+  padding: 0;                /* Material-Padding raus */
+  background: transparent;   /* kein weißer Hintergrund */
+  box-shadow: none;          /* kein Dialog-Schatten */
+  overflow: visible;         /* keine Scrollbar */
+}
+
+/* Die eigentliche Formular-Card */
+mat-card.left {
+  background: #e7ebff;       /* genau wie RoomDetails */
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  margin: 0;
+}
+
+/* Titel wie im RoomDetails-Formular */
+mat-card-title {
+  margin: 0 0 20px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Formular-Layout */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Zeitfelder nebeneinander */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Material-Felder über volle Breite */
+mat-form-field {
+  width: 100%;
+}
+
+/* Button-Bereich wie Formular */
+.dialog-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Hauptbutton über volle Breite */
+.dialog-actions button[mat-raised-button] {
+  flex: 1;
+}
+
+.error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,35 @@
+<mat-card class="room-card">
+
+    <img mat-card-image [src]="room.imageUrl" alt="Raum {{ room.name }}" (error)="onImageError($event)" />
+
+    <mat-card-content class="content">
+
+        <h3 class="room-title">{{ room.name }}</h3>
+
+        <div class="meta">
+            <span>
+                <mat-icon>location_on</mat-icon>
+                {{ room.floor }}, {{ room.building }}
+            </span>
+
+            <span>
+                <mat-icon>groups</mat-icon>
+                {{ room.capacity }} Personen
+            </span>
+        </div>
+
+        <div class="equipment">
+            <span class="chip" *ngFor="let eq of room.equipment">
+                {{ eq }}
+            </span>
+        </div>
+
+    </mat-card-content>
+
+    <mat-card-actions>
+        <button mat-raised-button color="primary" [routerLink]="['/rooms', room.id]">
+            Raum öffnen
+        </button>
+    </mat-card-actions>
+
+</mat-card>

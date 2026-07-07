@@ -1,0 +1,88 @@
+
+:host {
+  display: block;
+  padding: 24px;
+  background: transparent;
+  margin-top: 50px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 24px;
+}
+
+.calendar-left,
+.calendar-right {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+/* ========== MATERIAL KALENDER ========== */
+
+/* Header */
+::ng-deep .mat-calendar-header {
+  padding-bottom: 12px;
+}
+
+::ng-deep .mat-calendar-period-button {
+  font-weight: 600;
+  font-size: 1rem;
+  margin: auto;
+}
+
+/* Wochentage */
+::ng-deep .mat-calendar-table-header th {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6b7280;
+  padding-bottom: 8px;
+}
+
+/* Tageszellen */
+::ng-deep .mat-calendar-body-cell-content {
+  height: 32px;
+  width: 32px;
+  line-height: 32px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+/* Heute (blauer Rand) */
+::ng-deep .mat-calendar-body-today:not(.mat-calendar-body-selected)
+  .mat-calendar-body-cell-content {
+  border: 2px solid #2563eb;
+}
+
+/* Ausgewählter Tag (dunkelblau) */
+::ng-deep .mat-calendar-body-selected
+  .mat-calendar-body-cell-content {
+  background: #2563eb !important;
+  color: white !important;
+  border-radius: 8px;
+}
+
+/* Hover */
+::ng-deep .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover
+  .mat-calendar-body-cell-content {
+  background: #e0e7ff;
+}
+
+/* Tage ohne Monat */
+::ng-deep .mat-calendar-body-disabled
+  .mat-calendar-body-cell-content {
+  color: #cbd5e1;
+}
+
+/* Navigation Pfeile */
+::ng-deep .mat-calendar-previous-button,
+::ng-deep .mat-calendar-next-button {
+  color: #2563eb;
+}
+
+/* Entfernt Fokus-Hintergründe */
+::ng-deep .mat-calendar-body-cell-content:focus {
+  outline: none;
+}
+

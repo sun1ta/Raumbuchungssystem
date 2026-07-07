@@ -1,0 +1,42 @@
+<h2>Verfügbare Räume</h2>
+
+<div class="filter-box">
+  <h3>Suchen & Filtern</h3>
+
+  <!-- Suche -->
+  <input type="text" placeholder="Raum suchen..." [(ngModel)]="searchTerm" (input)="applyFilters()" />
+
+  <div class="filter-row">
+
+    <!-- Standort -->
+    <select [(ngModel)]="selectedBuilding" (change)="applyFilters()">
+      <option value="ALL">Alle Standorte</option>
+      <option *ngFor="let building of availableBuildings" [value]="building">
+        {{ building }}
+      </option>
+    </select>
+
+    <!-- Kapazität -->
+    <select [(ngModel)]="selectedCapacity" (change)="applyFilters()">
+      <option value="ALL">Alle Größen</option>
+      <option *ngFor="let cap of availableCapacities" [value]="cap">
+        ab {{ cap }} Personen
+      </option>
+    </select>
+
+    <!-- Ausstattung -->
+    <select [(ngModel)]="selectedEquipment" (change)="applyFilters()">
+      <option value="ALL">Alle Ausstattungen</option>
+      <option *ngFor="let eq of availableEquipment" [value]="eq">
+        {{ eq }}
+      </option>
+    </select>
+
+  </div>
+</div>
+
+
+<div class="room-grid">
+  <app-room-card *ngFor="let room of roomCards" [room]="room">
+  </app-room-card>
+</div>

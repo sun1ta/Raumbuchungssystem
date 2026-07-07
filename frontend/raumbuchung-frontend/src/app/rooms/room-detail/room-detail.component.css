@@ -1,0 +1,173 @@
+:host {
+  display: block;
+  padding: 32px;
+  background: transparent;
+}
+
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.room-detail-card {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+
+.top {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 16px;
+  margin-bottom: 35px;
+}
+
+.room-meta {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  background: #99999900;
+  padding: 20px 24px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+
+.room-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.room-meta div strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+
+.equipment {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.chip {
+  background: #ffffff;
+  border: 1px solid #8d9dfa;
+  color: #374151;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+}
+
+.no-equipment {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.left {
+  background: #dfe3fa;
+  padding: 28px;
+  border-radius: 16px;
+}
+
+.left mat-card-title {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+
+mat-form-field {
+  width: 100%;
+}
+
+
+mat-card-actions {
+  margin-top: 12px;
+}
+
+mat-card-actions button {
+  width: 100%;
+}
+
+.right {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 16px;
+}
+
+.right h4 {
+  margin-top: 24px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.booking {
+  background: #f9fafb;
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+}
+
+.booking.past {
+  opacity: 0.65;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.booking {
+  background: #f9fafb;
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.booking-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.booking-row mat-icon {
+  font-size: 18px;
+  color: #6366f1;
+}

@@ -1,0 +1,21 @@
+# Angular
+**/node_modules/
+**/.angular/
+**/dist/
+
+# Spring Boot
+backend/target/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# Company proxy
+**/jvm.config
